@@ -160,7 +160,7 @@ elif set_choice == "세트 2 (과학 제재)":
             
             # 문항 3 채점 (본문 근거 필수)
             q3_score = 0
-            if any(k in ans3_a for k in ["전압", "이동하지 않", "위험하지 않", "고여"]): q3_score += 3
+            if any(k in ans3_a for k in ["전압", "이동하지 안", "위험하지 안", "고여"]): q3_score += 3
             else: feedback.append(" [서논술형 3-(1)] 오답: 시각 효과에 정전기의 과학적 특성(전하 이동 없음 등) 근거 누락")
             
             if any(k in ans3_b for k in ["조용", "정지", "피해가 없", "고여"]): q3_score += 3
@@ -204,8 +204,10 @@ elif set_choice == "세트 3 (예술 제재)":
             s1_1 = 2 if "로봇" in ans1_q1 and "피겨" in ans1_q1 else 0
             if s1_1 == 0: feedback.append(" [서논술형 1-(1)] 오답: '로봇'과 '피겨 스케이팅' 누락")
             
-            s1_2 = 2 if any(k in ans1_q2 for k in ["감정", "철학"]) and any(k in ans1_q2 for k in ["예술", "보기 어렵", "아님"]): score_b = 2
-            else: 
+            # 수정된 s1_2 채점 로직 (SyntaxError 해결 완료)
+            if any(k in ans1_q2 for k in ["감정", "철학"]) and any(k in ans1_q2 for k in ["예술", "보기 어렵", "아님"]):
+                s1_2 = 2
+            else:
                 s1_2 = 0
                 feedback.append(" [서논술형 1-(2)] 오답: 결론(예술 아님) 또는 근거(감정/철학 부재) 누락")
             
